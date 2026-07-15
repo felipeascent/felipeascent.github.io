@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Felipe Alcântara — AI Systems Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #07090F;
+      --surface: #0E1219;
+      --surface-2: #151C28;
+      --border: #1A2640;
+      --accent: #00E5A0;
+      --accent-dim: rgba(0, 229, 160, 0.12);
+      --accent-2: #3B82F6;
+      --text: #E8F0FF;
+      --text-muted: #6B85A8;
+      --text-dim: #3D5070;
+      --mono: 'JetBrains Mono', 'Fira Code', monospace;
+      --sans: 'Inter', system-ui, sans-serif;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Nav ── */
+    nav {
+      padding: 28px 0 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 80px 0 64px;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+    h1 {
+      font-size: clamp(36px, 6vw, 52px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      text-wrap: balance;
+      margin-bottom: 20px;
+    }
+    .hero-sub {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 540px;
+      line-height: 1.65;
+      margin-bottom: 36px;
+    }
+    .hero-sub strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .hero-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.15s;
+      letter-spacing: 0.01em;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #07090F;
+    }
+    .btn-primary:hover { background: #00fdb3; }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .btn-ghost:hover { border-color: var(--text-muted); color: var(--text); }
+
+    /* ── Section ── */
+    section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    /* ── Project Card ── */
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .project-header {
+      padding: 28px 28px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .project-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(0,229,160,0.2);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+      letter-spacing: 0.06em;
+    }
+    .pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .project-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .project-tagline {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* ── Stats ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat {
+      padding: 20px 24px;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-value {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Body content ── */
+    .project-body {
+      padding: 28px;
+      display: grid;
+      gap: 28px;
+    }
+    .project-body h3 {
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--text-dim);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .project-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .project-desc strong { color: var(--text); font-weight: 500; }
+
+    /* ── Tech stack ── */
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    /* ── Architecture ── */
+    .arch-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .arch-list li {
+      display: flex;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .arch-list li::before {
+      content: '→';
+      font-family: var(--mono);
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .arch-list li strong { color: var(--text); font-weight: 500; }
+
+    /* ── About ── */
+    .about-text {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 600px;
+    }
+    .about-text strong { color: var(--text); font-weight: 500; }
+
+    /* ── Contact ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: border-color 0.15s;
+    }
+    .contact-item:hover { border-color: var(--accent); }
+    .contact-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .contact-value {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-note {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid .stat:nth-child(2) { border-right: none; }
+      .stats-grid .stat:nth-child(3) { border-top: 1px solid var(--border); grid-column: 1 / -1; }
+      nav .container { flex-direction: column; align-items: flex-start; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <span class="nav-logo">felipe.alcantara</span>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="hero">
+    <p class="hero-eyebrow">AI Systems Engineer</p>
+    <h1>I build AI systems that run in production.</h1>
+    <p class="hero-sub">
+      Multi-agent pipelines, RAG architectures, and full-stack automations —
+      <strong>shipped for real clients, not prototypes.</strong>
+      Based in Brazil. Working globally.
+    </p>
+    <div class="hero-links">
+      <a href="mailto:felipealcantaraa91@gmail.com" class="btn btn-primary">Get in touch</a>
+      <a href="https://www.linkedin.com/in/felipe-alc%C3%A2ntara-553b1a311/" target="_blank" class="btn btn-ghost">LinkedIn</a>
+      <a href="https://github.com/felipeascent" target="_blank" class="btn btn-ghost">GitHub</a>
+    </div>
+  </div>
+
+  <section id="work">
+    <p class="section-label">Featured project</p>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-badge">
+          <span class="pulse"></span>
+          Live in production
+        </div>
+        <h2 class="project-title">Pharmatrix / Pharmachine</h2>
+        <p class="project-tagline">Multi-agent AI sales platform for pharmacy chains</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-value">200+</div>
+          <div class="stat-label">Daily interactions</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">&lt;20 min</div>
+          <div class="stat-label">Response time (was 2h)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">Multi-tenant</div>
+          <div class="stat-label">Isolated per client</div>
+        </div>
+      </div>
+
+      <div class="project-body">
+
+        <div>
+          <h3>Overview</h3>
+          <p class="project-desc">
+            A production multi-agent AI platform handling the <strong>entire sales funnel</strong> over WhatsApp
+            for compounding pharmacy chains across Brazil. Agents powered by <strong>GPT and Claude</strong>
+            qualify leads, recommend products, handle objections, generate payment links, and follow up —
+            all without human involvement until a deal needs closing.
+            <br><br>
+            Each pharmacy client runs on a <strong>fully isolated stack</strong>: dedicated n8n instance,
+            PostgreSQL database, and Redis cache. The system handles inbound messages, routes them through
+            a multi-stage funnel, and escalates to human agents when needed (HITL).
+          </p>
+        </div>
+
+        <div>
+          <h3>Architecture</h3>
+          <ul class="arch-list">
+            <li><strong>Receptor</strong> — receives Z-API webhooks, normalizes data, upserts conversation state</li>
+            <li><strong>Router</strong> — classifies intent and dispatches to the appropriate funnel stage</li>
+            <li><strong>Funnel agents</strong> — GPT / Claude agents with structured JSON output schemas and RAG context</li>
+            <li><strong>Closer</strong> — generates personalized offers, fetches product data, sends payment links</li>
+            <li><strong>Re-engagement cron</strong> — automated follow-up for abandoned checkouts and cold leads</li>
+            <li><strong>HITL escalation</strong> — safe handoff to human agents when confidence is low</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Stack</h3>
+          <div class="stack">
+            <span class="tag">n8n</span>
+            <span class="tag">GPT</span>
+            <span class="tag">Claude</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Redis</span>
+            <span class="tag">RAG</span>
+            <span class="tag">Z-API / WhatsApp</span>
+            <span class="tag">InfinitePay</span>
+            <span class="tag">Docker</span>
+            <span class="tag">EasyPanel VPS</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <p class="section-label">About</p>
+    <p class="about-text">
+      I'm a <strong>self-taught AI systems builder</strong> who started with no-code tools and learned by
+      shipping real systems for real clients. I design and maintain production-grade automation
+      and AI platforms — from agent orchestration and RAG pipelines to payment flows and
+      multi-tenant infrastructure.
+      <br><br>
+      My background spans <strong>performance marketing</strong> (Meta Ads, Google Ads, DTC e-commerce),
+      <strong>AI agent architecture</strong>, and full-stack deployment. I work best in small teams
+      where I own outcomes end-to-end.
+    </p>
+  </section>
+
+  <section id="contact">
+    <p class="section-label">Contact</p>
+    <div class="contact-grid">
+      <a href="mailto:felipealcantaraa91@gmail.com" class="contact-item">
+        <span class="contact-label">Email</span>
+        <span class="contact-value">felipealcantaraa91@gmail.com</span>
+      </a>
+      <a href="https://www.linkedin.com/in/felipe-alc%C3%A2ntara-553b1a311/" target="_blank" class="contact-item">
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-value">linkedin.com/in/felipeascent</span>
+      </a>
+      <a href="https://github.com/felipeascent" target="_blank" class="contact-item">
+        <span class="contact-label">GitHub</span>
+        <span class="contact-value">github.com/felipeascent</span>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-note">Felipe Alcântara · AI Systems Engineer · Brazil</span>
+      <span class="footer-note">felipealcantaraa91@gmail.com</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
